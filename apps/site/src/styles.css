@@ -124,7 +124,7 @@
   body {
     @apply text-[15px] leading-[1.65] antialiased;
   }
-  [picto-search]::-webkit-search-cancel-button {
+  [iconpick-search]::-webkit-search-cancel-button {
     display: none;
   }
 }

@@ -1,1 +1,1 @@
-Run `pnpm changeset` to describe a change to `picto` before opening a pull request.
+Run `pnpm changeset` to describe a change to `iconpick` before opening a pull request.

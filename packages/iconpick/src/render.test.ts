@@ -29,19 +29,19 @@ describe("mergeProps", () => {
 });
 
 describe("renderElement", () => {
-  const props = { "picto-search": "", value: "hi", className: "base" };
+  const props = { "iconpick-search": "", value: "hi", className: "base" };
 
   it("renders the default tag", () => {
     expect(attributes(renderToStaticMarkup(renderElement("input", undefined, props, {})))).toEqual([
       'class="base"',
-      'picto-search=""',
+      'iconpick-search=""',
       'value="hi"',
     ]);
   });
 
   it("merges into an element", () => {
     const html = renderToStaticMarkup(renderElement("input", createElement(Fancy, { className: "mine" }), props, {}));
-    expect(attributes(html)).toEqual(['class="base mine"', 'data-fancy=""', 'picto-search=""', 'value="hi"']);
+    expect(attributes(html)).toEqual(['class="base mine"', 'data-fancy=""', 'iconpick-search=""', 'value="hi"']);
   });
 
   it("calls a function with props and state", () => {

@@ -92,9 +92,9 @@ describe("createIconCache", () => {
     cache.set("x", icons);
     expect(cache.get("x")).toEqual(icons);
     expect(createIconCache({ storage: () => storage, maxAge: -1 }).get("x")).toBeNull();
-    store.set("picto/icons/bad", JSON.stringify({ savedAt: Date.now(), icons: [{ id: 1 }] }));
+    store.set("iconpick/icons/bad", JSON.stringify({ savedAt: Date.now(), icons: [{ id: 1 }] }));
     expect(cache.get("bad")).toBeNull();
-    store.set("picto/icons/broken", "{");
+    store.set("iconpick/icons/broken", "{");
     expect(cache.get("broken")).toBeNull();
   });
 

@@ -9,7 +9,7 @@ export default defineConfig([
     dts: true,
     clean: true,
     // Left as an import so the bundler plugin can swap in the project's installed icon sets.
-    deps: { neverBundle: ["picto/local"] },
+    deps: { neverBundle: ["iconpick/local"] },
     outputOptions: { banner: (chunk) => (chunk.name === "index" ? '"use client";' : "") },
     publint: true,
   },

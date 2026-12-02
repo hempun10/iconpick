@@ -1,23 +1,23 @@
-# picto
+# iconpick
 
 A headless, composable icon picker for React. Lucide, Tabler, Material and every other [Iconify](https://icon-sets.iconify.design) set.
 
 - **Any icon set**: set `prefix` to one of 290 sets, or leave it out to search all of them.
 - **Local first**: with the bundler plugin, sets installed in your project are bundled; the rest load from a CDN.
-- **Unstyled and composable**: style each part with Tailwind, CSS or `[picto-*]` attributes, and swap in your own components with `render` (like Base UI) or `components`.
+- **Unstyled and composable**: style each part with Tailwind, CSS or `[iconpick-*]` attributes, and swap in your own components with `render` (like Base UI) or `components`.
 - **Fast**: virtualized, with search in the browser.
 - **Accessible**: keyboard navigation, labelled icons, `aria-activedescendant` from the search field.
 
 ## Install
 
 ```bash
-pnpm add picto
+pnpm add iconpick
 ```
 
 ## Usage
 
 ```tsx
-import { IconPicker } from "picto";
+import { IconPicker } from "iconpick";
 
 export function MyIconPicker() {
   return (
@@ -37,13 +37,13 @@ export function MyIconPicker() {
 
 ```ts
 // vite.config.ts
-import picto from "picto/plugin";
+import iconpick from "iconpick/plugin";
 
-export default defineConfig({ plugins: [picto.vite()] });
+export default defineConfig({ plugins: [iconpick.vite()] });
 ```
 
 For each set the picker looks for `@iconify-json/<set>`, then `@iconify/json`, and falls back to jsDelivr.
-Also available: `picto.webpack()` (Next.js), `picto.rollup()`, `picto.esbuild()`, `picto.rspack()`.
+Also available: `iconpick.webpack()` (Next.js), `iconpick.rollup()`, `iconpick.esbuild()`, `iconpick.rspack()`.
 
 ## Bring your own components
 
@@ -66,6 +66,10 @@ import { Input } from "@base-ui/react/input";
 | `defaultIconResolver`, `createIconCache()`                                         | Loading and caching icon sets                                                               |
 | `searchIcons`, `searchAllIcons`, `mergeProps`                                      | Lower-level helpers                                                                         |
 
-Styling hooks: `[picto-root]` (`data-focused`), `[picto-search]`, `[picto-viewport]`, `[picto-list]`, `[picto-row]`, `[picto-icon]` (`data-active`), `[picto-category-header]`, `[picto-loading]`, `[picto-empty]`, `[picto-error]`, and the CSS variables `--picto-viewport-width`, `--picto-viewport-height`, `--picto-row-height`, `--picto-category-header-height`, `--picto-list-columns`.
+Styling hooks: `[iconpick-root]` (`data-focused`), `[iconpick-search]`, `[iconpick-viewport]`, `[iconpick-list]`, `[iconpick-row]`, `[iconpick-icon]` (`data-active`), `[iconpick-category-header]`, `[iconpick-loading]`, `[iconpick-empty]`, `[iconpick-error]`, and the CSS variables `--iconpick-viewport-width`, `--iconpick-viewport-height`, `--iconpick-row-height`, `--iconpick-category-header-height`, `--iconpick-list-columns`, `--iconpick-list-width`.
 
 Icons are provided by Iconify and each set's authors, under their own licenses.
+
+## License
+
+MIT

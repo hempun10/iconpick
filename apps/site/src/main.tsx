@@ -1,6 +1,6 @@
+import { type Icon, IconSvg, toSvg } from "iconpick";
+import { localSets } from "iconpick/local";
 import { MotionConfig } from "motion/react";
-import { type Icon, IconSvg, toSvg } from "picto";
-import { localSets } from "picto/local";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { CodeBlock, CommandBlock } from "@/components/code-block";
@@ -37,16 +37,16 @@ const SETS = [
 
 const REGISTRY = `${location.origin}/r/icon-picker.json`;
 
-const AGENT_PROMPT = `Set up picto, a headless icon picker for React, in this project.
+const AGENT_PROMPT = `Set up iconpick, a headless icon picker for React, in this project.
 
 1. Install it with the project's package manager: {install}
-2. Register picto's bundler plugin so icon sets the project already has installed (@iconify-json/* or @iconify/json) are bundled locally instead of fetched from the CDN:
-   - Vite: add picto.vite() from "picto/plugin" to plugins in vite.config.
-   - Next.js with webpack: push picto.webpack() into config.plugins in next.config.
-   - Rollup, esbuild, Rspack: picto.rollup(), picto.esbuild(), picto.rspack().
+2. Register iconpick's bundler plugin so icon sets the project already has installed (@iconify-json/* or @iconify/json) are bundled locally instead of fetched from the CDN:
+   - Vite: add iconpick.vite() from "iconpick/plugin" to plugins in vite.config.
+   - Next.js with webpack: push iconpick.webpack() into config.plugins in next.config.
+   - Rollup, esbuild, Rspack: iconpick.rollup(), iconpick.esbuild(), iconpick.rspack().
 3. Build an IconPicker component:
    - If the project uses shadcn/ui, add the styled one: npx shadcn@latest add ${REGISTRY}
-   - Otherwise compose IconPicker.Root, Search, Viewport, Loading, Empty and List from "picto", styled the way the project styles everything else. Pass the project's own components (input, popover) through each part's render prop.
+   - Otherwise compose IconPicker.Root, Search, Viewport, Loading, Empty and List from "iconpick", styled the way the project styles everything else. Pass the project's own components (input, popover) through each part's render prop.
 4. Use the icon set the project already uses as the prefix, like "lucide" when lucide-react is installed.
 
 Docs: ${location.origin}`;
@@ -148,7 +148,7 @@ function App() {
         <header>
           <div className="flex items-center gap-2">
             <Logo className="size-5" />
-            <span className="font-semibold tracking-[-0.01em]">Picto</span>
+            <span className="font-semibold tracking-[-0.01em]">Iconpick</span>
             <span className="rounded-full bg-muted px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
               v0.0.0
             </span>
@@ -164,7 +164,7 @@ function App() {
         <Rule />
 
         <H2>Installation</H2>
-        <CommandBlock npm="npm install picto" agent={AGENT_PROMPT} />
+        <CommandBlock npm="npm install iconpick" agent={AGENT_PROMPT} />
         <P>
           Using <A href="https://ui.shadcn.com">shadcn/ui</A>? Install a styled version instead, covered in the{" "}
           <A href="#shadcn-ui">shadcn/ui section</A>. Or pick the agent tab and let your coding agent do the setup.
@@ -177,7 +177,7 @@ function App() {
         <CodeBlock
           title="components/icon-picker.tsx"
           code={`
-import { IconPicker } from "picto";
+import { IconPicker } from "iconpick";
 
 export function MyIconPicker() {
   return (
@@ -194,7 +194,7 @@ export function MyIconPicker() {
         />
         <P>
           The parts have no styles beyond a few sizing defaults. Style them with Tailwind, CSS or inline styles, or
-          target the <C>[picto-*]</C> attributes on each part.
+          target the <C>[iconpick-*]</C> attributes on each part.
         </P>
         <P>
           <C>onIconSelect</C> gets the whole icon: its <C>id</C>, <C>name</C>, SVG <C>body</C> and size. Draw it with{" "}
@@ -228,11 +228,11 @@ export function MyIconPicker() {
             <CodeBlock
               title="vite.config.ts"
               code={`
-import picto from "picto/plugin";
+import iconpick from "iconpick/plugin";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  plugins: [picto.vite()],
+  plugins: [iconpick.vite()],
 });`}
             />
           </TabsContent>
@@ -241,11 +241,11 @@ export default defineConfig({
               title="next.config.js"
               lang="ts"
               code={`
-const picto = require("picto/plugin").default;
+const iconpick = require("iconpick/plugin").default;
 
 module.exports = {
   webpack(config) {
-    config.plugins.push(picto.webpack());
+    config.plugins.push(iconpick.webpack());
     return config;
   },
 };`}
@@ -254,11 +254,11 @@ module.exports = {
           <TabsContent value="other">
             <CodeBlock
               code={`
-import picto from "picto/plugin";
+import iconpick from "iconpick/plugin";
 
-picto.rollup();  // Rollup
-picto.esbuild(); // esbuild
-picto.rspack();  // Rspack`}
+iconpick.rollup();  // Rollup
+iconpick.esbuild(); // esbuild
+iconpick.rspack();  // Rspack`}
             />
           </TabsContent>
         </Tabs>
@@ -309,31 +309,31 @@ picto.rspack();  // Rspack`}
         <H2>Styling</H2>
         <P>
           Pass <C>className</C> to any part, or target its attribute. The root also exposes its measurements as CSS
-          variables, so <C>w-(--picto-viewport-width)</C> works in Tailwind.
+          variables, so <C>w-(--iconpick-viewport-width)</C> works in Tailwind.
         </P>
         <H3>Attributes</H3>
         <Table
           head={["Selector", "Matches"]}
           rows={[
-            ["[picto-root]", "The root. Has data-focused while focus is inside."],
-            ["[picto-search]", "The search input."],
-            ["[picto-viewport]", "The scrolling area."],
-            ["[picto-list]", "The virtualized grid."],
-            ["[picto-row]", "A row of icons."],
-            ["[picto-icon]", "An icon button. Has data-active when hovered or chosen with the keyboard."],
-            ["[picto-category-header]", "A category header, sticky by default."],
-            ["[picto-loading]", "The loading state. Also [picto-empty] and [picto-error]."],
+            ["[iconpick-root]", "The root. Has data-focused while focus is inside."],
+            ["[iconpick-search]", "The search input."],
+            ["[iconpick-viewport]", "The scrolling area."],
+            ["[iconpick-list]", "The virtualized grid."],
+            ["[iconpick-row]", "A row of icons."],
+            ["[iconpick-icon]", "An icon button. Has data-active when hovered or chosen with the keyboard."],
+            ["[iconpick-category-header]", "A category header, sticky by default."],
+            ["[iconpick-loading]", "The loading state. Also [iconpick-empty] and [iconpick-error]."],
           ]}
         />
         <H3>CSS variables</H3>
         <Table
           head={["Variable", "Value"]}
           rows={[
-            ["--picto-viewport-width", "Width of the viewport, without its scrollbar."],
-            ["--picto-viewport-height", "Height of the viewport."],
-            ["--picto-row-height", "Measured height of a row."],
-            ["--picto-category-header-height", "Measured height of a category header."],
-            ["--picto-list-columns", "The columns prop."],
+            ["--iconpick-viewport-width", "Width of the viewport, without its scrollbar."],
+            ["--iconpick-viewport-height", "Height of the viewport."],
+            ["--iconpick-row-height", "Measured height of a row."],
+            ["--iconpick-category-header-height", "Measured height of a category header."],
+            ["--iconpick-list-columns", "The columns prop."],
           ]}
         />
 
@@ -384,7 +384,7 @@ picto.rspack();  // Rspack`}
           title="lib/resolve-icons.ts"
           lang="ts"
           code={`
-import { createIconCache, defaultIconResolver, type IconResolver } from "picto";
+import { createIconCache, defaultIconResolver, type IconResolver } from "iconpick";
 
 const cache = createIconCache();
 
@@ -403,7 +403,7 @@ export const resolveIcons: IconResolver = async (prefix, options) => {
           Inspired by <A href="https://frimousse.liveblocks.io">Frimousse</A>.
         </footer>
       </main>
-      <TableOfContents title="Picto" />
+      <TableOfContents title="Iconpick" />
     </MotionConfig>
   );
 }

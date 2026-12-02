@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { findLocalIcons } from "./plugin";
 
 function fixture(files: string[]) {
-  const root = mkdtempSync(join(tmpdir(), "picto-"));
+  const root = mkdtempSync(join(tmpdir(), "iconpick-"));
   for (const file of files) {
     const path = join(root, "node_modules", file);
     mkdirSync(join(path, ".."), { recursive: true });
@@ -29,6 +29,6 @@ describe("findLocalIcons", () => {
   });
 
   it("finds nothing without node_modules", () => {
-    expect(findLocalIcons(join(tmpdir(), "picto-missing"))).toEqual({ sets: {}, tags: {} });
+    expect(findLocalIcons(join(tmpdir(), "iconpick-missing"))).toEqual({ sets: {}, tags: {} });
   });
 });

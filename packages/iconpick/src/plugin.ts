@@ -2,8 +2,8 @@ import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { createUnplugin } from "unplugin";
 
-const LOCAL = "picto/local";
-const VIRTUAL = "\0picto-local";
+const LOCAL = "iconpick/local";
+const VIRTUAL = "\0iconpick-local";
 
 /** Icon data installed in the project: `@iconify/json`, `@iconify-json/*` and lucide-static's tags. */
 export function findLocalIcons(root: string): { sets: Record<string, string>; tags: Record<string, string> } {
@@ -33,11 +33,11 @@ const loaders = (files: Record<string, string>) =>
  * Bundles the icon sets already installed in the project (lazily, one chunk per set) so the
  * picker doesn't fetch them from the CDN. Sets that aren't installed still load from the CDN.
  *
- * Vite: `plugins: [picto.vite()]` · webpack/Next: `config.plugins.push(picto.webpack())` ·
+ * Vite: `plugins: [iconpick.vite()]` · webpack/Next: `config.plugins.push(iconpick.webpack())` ·
  * also `.rollup()`, `.esbuild()`, `.rspack()`.
  */
-const picto = createUnplugin<{ root?: string } | undefined>((options = {}) => ({
-  name: "picto",
+const iconpick = createUnplugin<{ root?: string } | undefined>((options = {}) => ({
+  name: "iconpick",
   enforce: "pre",
   resolveId: (id) => (id === LOCAL ? VIRTUAL : null),
   loadInclude: (id) => id === VIRTUAL,
@@ -47,7 +47,7 @@ const picto = createUnplugin<{ root?: string } | undefined>((options = {}) => ({
     return `export const localSets = ${loaders(sets)};\nexport const localTags = ${loaders(tags)};\n`;
   },
   // Vite pre-bundles dependencies with esbuild, which would skip the plugin.
-  vite: { config: () => ({ optimizeDeps: { exclude: ["picto"] } }) },
+  vite: { config: () => ({ optimizeDeps: { exclude: ["iconpick"] } }) },
 }));
 
-export default picto;
+export default iconpick;

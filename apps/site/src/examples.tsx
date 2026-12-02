@@ -1,6 +1,5 @@
 import { Input } from "@base-ui/react/input";
 import { Popover } from "@base-ui/react/popover";
-import { SearchIcon } from "lucide-react";
 import {
   type Icon,
   IconPicker,
@@ -8,7 +7,8 @@ import {
   type IconPickerListIconProps,
   type IconPickerListRowProps,
   IconSvg,
-} from "picto";
+} from "iconpick";
+import { SearchIcon } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -69,7 +69,7 @@ function Content() {
 
 function Footer() {
   return (
-    <div className="flex h-11 w-full max-w-(--picto-list-width) items-center gap-2 border-t px-3 text-xs">
+    <div className="flex h-11 w-full max-w-(--iconpick-list-width) items-center gap-2 border-t px-3 text-xs">
       <IconPicker.ActiveIcon>
         {({ icon }) =>
           icon ? (
@@ -152,7 +152,7 @@ export function BaseUIExample() {
 export const baseUICode = `
 import { Input } from "@base-ui/react/input";
 import { Popover } from "@base-ui/react/popover";
-import { IconPicker, IconSvg } from "picto";
+import { IconPicker, IconSvg } from "iconpick";
 
 <Popover.Root open={open} onOpenChange={setOpen}>
   <Popover.Trigger>{icon ? <IconSvg icon={icon} /> : "Choose an icon"}</Popover.Trigger>
@@ -347,7 +347,7 @@ export function ComponentsExample() {
 }
 
 export const componentsCode = `
-import { IconPicker, IconSvg, type IconPickerListIconProps, type IconPickerListCategoryHeaderProps } from "picto";
+import { IconPicker, IconSvg, type IconPickerListIconProps, type IconPickerListCategoryHeaderProps } from "iconpick";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
 function Tile({ icon, ...props }: IconPickerListIconProps) {
@@ -428,7 +428,7 @@ export function ShadcnExample() {
 
 export const shadcnCode = `
 import { useState } from "react";
-import { IconSvg, type Icon } from "picto";
+import { IconSvg, type Icon } from "iconpick";
 import { Button } from "@/components/ui/button";
 import { IconPicker, IconPickerContent, IconPickerFooter, IconPickerSearch } from "@/components/ui/icon-picker";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";

@@ -185,11 +185,11 @@ function Root({
   const select = useCallback((icon: Icon) => onSelect.current?.(icon), []);
 
   const internal = {
-    "picto-root": "",
+    "iconpick-root": "",
     "data-focused": focused ? "" : undefined,
     onKeyDown(event: KeyboardEvent<HTMLElement>) {
       // Only keys from the search field or the grid navigate, not from other controls placed inside the root.
-      if (event.defaultPrevented || !(event.target as Element).closest?.("[picto-search], [picto-list]")) return;
+      if (event.defaultPrevented || !(event.target as Element).closest?.("[iconpick-search], [iconpick-list]")) return;
       const next = moveActive(layout, active.index, event.key);
       if (next !== undefined) {
         event.preventDefault();
@@ -204,12 +204,12 @@ function Root({
       if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
     },
     style: {
-      "--picto-list-columns": columns,
-      "--picto-row-height": `${sizes.rowHeight}px`,
-      "--picto-list-width": `${sizes.rowWidth}px`,
-      "--picto-category-header-height": `${sizes.categoryHeaderHeight}px`,
-      "--picto-viewport-width": `${sizes.viewportWidth}px`,
-      "--picto-viewport-height": `${sizes.viewportHeight}px`,
+      "--iconpick-list-columns": columns,
+      "--iconpick-row-height": `${sizes.rowHeight}px`,
+      "--iconpick-list-width": `${sizes.rowWidth}px`,
+      "--iconpick-category-header-height": `${sizes.categoryHeaderHeight}px`,
+      "--iconpick-viewport-width": `${sizes.viewportWidth}px`,
+      "--iconpick-viewport-height": `${sizes.viewportHeight}px`,
     } as CSSProperties,
   };
   const value = {
@@ -251,7 +251,7 @@ function Search({ render, ...props }: IconPickerSearchProps) {
     "aria-label": "Search icons",
     autoComplete: "off",
     spellCheck: false,
-    "picto-search": "",
+    "iconpick-search": "",
     value: search,
     onChange: (event: { target: { value: string } }) => setSearch(event.target.value),
     "aria-controls": `${id}list`,
@@ -267,7 +267,7 @@ export type IconPickerViewportProps = ComponentProps<"div"> & { render?: RenderP
 function Viewport({ render, ...props }: IconPickerViewportProps) {
   const { setViewport } = usePicker();
   const internal = {
-    "picto-viewport": "",
+    "iconpick-viewport": "",
     ref: setViewport,
     style: { position: "relative", flex: 1, overflowY: "auto", overscrollBehavior: "contain" } as CSSProperties,
   };
@@ -389,20 +389,20 @@ function List({ components, render, ...props }: IconPickerListProps) {
     <>
       <div
         aria-hidden="true"
-        picto-list-sizer=""
+        iconpick-list-sizer=""
         style={{ position: "absolute", left: 0, right: 0, visibility: "hidden", pointerEvents: "none" }}
       >
         {/* A full row at its natural width: the list never gets narrower, so icons can't overflow their cells. */}
         <div ref={rowSizer} style={{ display: "flow-root", width: "max-content" }}>
-          <Row picto-row="" style={{ display: "grid", gridTemplateColumns: `repeat(${columns}, max-content)` }}>
+          <Row iconpick-row="" style={{ display: "grid", gridTemplateColumns: `repeat(${columns}, max-content)` }}>
             {Array.from({ length: columns }, (_, column) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: identical placeholder icons.
-              <IconButton key={column} type="button" tabIndex={-1} picto-icon="" icon={SIZER_ICON} />
+              <IconButton key={column} type="button" tabIndex={-1} iconpick-icon="" icon={SIZER_ICON} />
             ))}
           </Row>
         </div>
         <div ref={headerSizer} style={{ display: "flow-root" }}>
-          <CategoryHeader picto-category-header="" category={{ label: "Sizer" }} />
+          <CategoryHeader iconpick-category-header="" category={{ label: "Sizer" }} />
         </div>
       </div>
       {virtualizer.getVirtualItems().map((item) => {
@@ -424,14 +424,14 @@ function List({ components, render, ...props }: IconPickerListProps) {
             <CategoryHeader
               key={item.key}
               aria-hidden="true"
-              picto-category-header=""
+              iconpick-category-header=""
               category={{ label: row.category }}
               style={style}
             />
           );
         }
         return (
-          <Row key={item.key} role="row" aria-rowindex={item.index + 1} picto-row="" style={{ ...style, ...grid }}>
+          <Row key={item.key} role="row" aria-rowindex={item.index + 1} iconpick-row="" style={{ ...style, ...grid }}>
             {row.icons.map((icon, column) => {
               const index = row.start + column;
               const isActive = index === active.index;
@@ -446,7 +446,7 @@ function List({ components, render, ...props }: IconPickerListProps) {
                   aria-label={icon.name}
                   aria-selected={isActive || undefined}
                   data-active={isActive ? "" : undefined}
-                  picto-icon=""
+                  iconpick-icon=""
                   icon={{ ...icon, isActive }}
                   onPointerEnter={() => setActive({ index, scroll: false })}
                   onClick={() => select(icon)}
@@ -463,7 +463,7 @@ function List({ components, render, ...props }: IconPickerListProps) {
     role: "grid",
     "aria-label": "Icons",
     "aria-colcount": columns,
-    "picto-list": "",
+    "iconpick-list": "",
     style: {
       position: "relative",
       height: virtualizer.getTotalSize(),
@@ -480,14 +480,14 @@ export type IconPickerLoadingProps = ComponentProps<"span"> & { render?: RenderP
 
 function Loading({ render, ...props }: IconPickerLoadingProps) {
   if (usePicker().status !== "loading") return null;
-  return renderElement("span", render, mergeProps({ "picto-loading": "" }, props), {});
+  return renderElement("span", render, mergeProps({ "iconpick-loading": "" }, props), {});
 }
 
 export type IconPickerErrorProps = ComponentProps<"span"> & { render?: RenderProp };
 
 function ErrorMessage({ render, ...props }: IconPickerErrorProps) {
   if (usePicker().status !== "error") return null;
-  return renderElement("span", render, mergeProps({ "picto-error": "" }, props), {});
+  return renderElement("span", render, mergeProps({ "iconpick-error": "" }, props), {});
 }
 
 export type IconPickerEmptyProps = Omit<ComponentProps<"span">, "children"> & {
@@ -500,7 +500,7 @@ function Empty({ children, render, ...props }: IconPickerEmptyProps) {
   const { status, layout, search } = usePicker();
   if (status !== "ready" || layout.icons.length) return null;
   const content = typeof children === "function" ? children({ search }) : children;
-  return renderElement("span", render, mergeProps({ "picto-empty": "", children: content }, props), { search });
+  return renderElement("span", render, mergeProps({ "iconpick-empty": "", children: content }, props), { search });
 }
 
 /* Active icon */

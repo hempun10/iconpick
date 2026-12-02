@@ -1,4 +1,4 @@
-import { localSets, localTags } from "picto/local";
+import { localSets, localTags } from "iconpick/local";
 
 export type Icon = {
   /** "prefix:name", e.g. "lucide:house" */
@@ -50,7 +50,7 @@ async function fetchJSON<T>(url: string, signal?: AbortSignal): Promise<T> {
 }
 
 /**
- * Loads a whole Iconify set: from the project's own packages when the picto bundler plugin found it
+ * Loads a whole Iconify set: from the project's own packages when the iconpick bundler plugin found it
  * installed (`@iconify-json/${prefix}` or `@iconify/json`), else from `${cdnUrl}/@iconify-json/${prefix}/icons.json`.
  * Categories come from the set itself or `${apiUrl}/collection`. Cached in memory per page.
  */
@@ -217,7 +217,7 @@ const isIcon = (value: unknown): value is Icon => {
  * Storage failures are ignored; stored data is validated on read.
  */
 export function createIconCache({
-  name = "picto/icons",
+  name = "iconpick/icons",
   maxAge = 7 * 24 * 60 * 60 * 1000,
   storage = () => globalThis.localStorage,
 }: {

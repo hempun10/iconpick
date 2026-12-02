@@ -1,13 +1,13 @@
 "use client";
 
-import { LoaderIcon, SearchIcon } from "lucide-react";
 import {
   type IconPickerListCategoryHeaderProps,
   type IconPickerListIconProps,
   type IconPickerListRowProps,
   IconPicker as IconPickerPrimitive,
   IconSvg,
-} from "picto";
+} from "iconpick";
+import { LoaderIcon, SearchIcon } from "lucide-react";
 import type * as React from "react";
 
 import { cn } from "@/lib/utils";
@@ -103,7 +103,7 @@ function IconPickerContent({ className, ...props }: React.ComponentProps<typeof 
 function IconPickerFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
-      className={cn("max-w-(--picto-viewport-width) flex w-full min-w-0 items-center gap-1 border-t p-2", className)}
+      className={cn("max-w-(--iconpick-viewport-width) flex w-full min-w-0 items-center gap-1 border-t p-2", className)}
       data-slot="icon-picker-footer"
       {...props}
     >

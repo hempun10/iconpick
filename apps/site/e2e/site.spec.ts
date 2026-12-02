@@ -1,8 +1,8 @@
 import { expect, type Page, test } from "@playwright/test";
 
 // These flows avoid the Iconify search API (rate limited); sets come from the local bundle or jsDelivr.
-const icons = (page: Page, root = page.locator("[picto-root]").first()) =>
-  root.locator("[picto-list] > [picto-row] [picto-icon]");
+const icons = (page: Page, root = page.locator("[iconpick-root]").first()) =>
+  root.locator("[iconpick-list] > [iconpick-row] [iconpick-icon]");
 
 test("the demo loads Lucide from the installed package, previews and picks", async ({ page }) => {
   const cdn: string[] = [];
@@ -12,7 +12,7 @@ test("the demo loads Lucide from the installed package, previews and picks", asy
   );
   await page.goto("/");
 
-  const demo = page.locator("[picto-root]").first();
+  const demo = page.locator("[iconpick-root]").first();
   const active = demo.locator("[data-slot=icon-picker-footer]");
   await expect(icons(page).first()).toBeVisible();
   expect(cdn).toEqual([]);
@@ -33,7 +33,7 @@ test("the demo loads Lucide from the installed package, previews and picks", asy
 
 test("the table of contents follows the page and jumps to a section", async ({ page }) => {
   await page.goto("/");
-  const toggle = page.getByRole("button", { name: "Picto" });
+  const toggle = page.getByRole("button", { name: "Iconpick" });
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
 
   await toggle.click();
@@ -45,22 +45,22 @@ test("the table of contents follows the page and jumps to a section", async ({ p
   await page.getByRole("button", { name: "CSS variables" }).click();
   await expect(toc.getByRole("link", { name: "CSS variables" })).toHaveAttribute("aria-current", "location");
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("button", { name: "Picto" })).toBeFocused();
-  await expect(page.getByRole("button", { name: "Picto" })).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByRole("button", { name: "Iconpick" })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Iconpick" })).toHaveAttribute("aria-expanded", "false");
 });
 
 test("command blocks share the package manager, and the agent tab has a setup prompt", async ({ page }) => {
   await page.goto("/#installation");
   const install = page.locator("figure", { has: page.getByRole("tab", { name: "agent" }) });
   await install.getByRole("tab", { name: "bun" }).click();
-  await expect(install.getByText("bun add picto")).toBeVisible();
+  await expect(install.getByText("bun add iconpick")).toBeVisible();
   const shadcn = page.locator("figure", { hasText: "shadcn@latest add" }).first();
   await expect(shadcn.getByText(/^bunx --bun shadcn@latest add /)).toBeVisible();
 
   await install.getByRole("tab", { name: "agent" }).click();
-  await expect(install.getByText(/^Set up picto/)).toContainText("bun add picto");
+  await expect(install.getByText(/^Set up iconpick/)).toContainText("bun add iconpick");
   await page.reload();
-  await expect(page.locator("figure").getByText("bun add picto", { exact: true })).toBeVisible();
+  await expect(page.locator("figure").getByText("bun add iconpick", { exact: true })).toBeVisible();
 });
 
 test("shadcn/ui: the registry component works in a shadcn Popover", async ({ page }) => {
@@ -82,7 +82,7 @@ test("Base UI: the picker works inside its Popover, with its Input as the search
   await page.goto("/#components");
   const trigger = page.getByTestId("base-ui-trigger");
   await trigger.click();
-  const popup = page.locator("[data-side] [picto-root]");
+  const popup = page.locator("[data-side] [iconpick-root]");
   await expect(icons(page, popup).first()).toBeVisible();
   await expect(popup.getByRole("searchbox")).toBeFocused();
   await page.keyboard.type("heart");
@@ -96,7 +96,7 @@ test("UI SDK: picking an icon closes its popover", async ({ page }) => {
   const trigger = page.getByTestId("ui-sdk-trigger");
   await trigger.click();
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
-  const content = page.locator("ui-popover-content [picto-root]");
+  const content = page.locator("ui-popover-content [iconpick-root]");
   await expect(icons(page, content).first()).toBeVisible();
   await content.getByRole("searchbox").fill("star");
   await icons(page, content).first().click();
@@ -108,11 +108,11 @@ test("custom components: ⌘K opens the tiles as a command palette, and taller t
   await page.goto("/#components");
   await expect(page.getByTestId("command-trigger")).toBeVisible();
   await page.keyboard.press("ControlOrMeta+k");
-  const palette = page.locator("[data-slot=dialog-content] [picto-root]");
+  const palette = page.locator("[data-slot=dialog-content] [iconpick-root]");
   await expect(icons(page, palette).first()).toBeVisible();
   await expect(palette.getByRole("searchbox")).toBeFocused();
   const rowHeight = await palette.evaluate((el) =>
-    Number.parseFloat(getComputedStyle(el).getPropertyValue("--picto-row-height")),
+    Number.parseFloat(getComputedStyle(el).getPropertyValue("--iconpick-row-height")),
   );
   expect(rowHeight).toBe(44); // size-10 tiles plus their m-0.5 margins
   await page.keyboard.type("rocket");

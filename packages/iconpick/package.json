@@ -1,5 +1,5 @@
 {
-  "name": "picto",
+  "name": "iconpick",
   "version": "0.0.0",
   "description": "A headless, composable icon picker for React. Lucide, Tabler, Material and every other Iconify set.",
   "keywords": [
@@ -11,7 +11,15 @@
     "headless",
     "unstyled"
   ],
+  "homepage": "https://github.com/hempun10/iconpick#readme",
+  "bugs": "https://github.com/hempun10/iconpick/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hempun10/iconpick.git",
+    "directory": "packages/iconpick"
+  },
   "license": "MIT",
+  "author": "hempun10",
   "type": "module",
   "sideEffects": false,
   "exports": {

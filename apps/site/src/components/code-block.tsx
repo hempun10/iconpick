@@ -217,7 +217,7 @@ export function CommandBlock({ npm, agent }: { npm: string; agent?: string }) {
         {prompt && (
           <TabsContent value="agent">
             <p className="px-4 pt-3 text-xs text-muted-foreground">
-              Paste this into Claude Code, Cursor or any coding agent to set picto up for this project.
+              Paste this into Claude Code, Cursor or any coding agent to set iconpick up for this project.
             </p>
             <pre className="max-h-72 overflow-y-auto px-4 pt-2 pb-3.5 font-mono text-[13px] leading-relaxed whitespace-pre-wrap">
               <code>{prompt}</code>

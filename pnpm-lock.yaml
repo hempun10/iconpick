@@ -215,12 +215,12 @@ importers:
       cn:
         specifier: ^0.5.2
         version: 0.5.2
+      iconpick:
+        specifier: workspace:*
+        version: link:../../packages/iconpick
       motion:
         specifier: ^14.14.0
         version: 14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      picto:
-        specifier: workspace:*
-        version: link:../../packages/picto
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -274,7 +274,7 @@ importers:
         specifier: ^8.4.0
         version: 8.4.0(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)
 
-  packages/picto:
+  packages/iconpick:
     dependencies:
       '@tanstack/react-virtual':
         specifier: ^3.14.31
