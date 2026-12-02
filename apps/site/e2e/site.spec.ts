@@ -65,7 +65,7 @@ test("command blocks share the package manager, and the agent tab has a setup pr
 
 test("shadcn/ui: the registry component works in a shadcn Popover", async ({ page }) => {
   await page.goto("/#shadcn-ui");
-  const trigger = page.getByTestId("shadcn-trigger");
+  const trigger = page.locator("[data-example=shadcn]").getByRole("button");
   await trigger.click();
   const popup = page.locator("[data-slot=popover-content] [data-slot=icon-picker]");
   await expect(icons(page, popup).first()).toBeVisible();
@@ -80,7 +80,7 @@ test("shadcn/ui: the registry component works in a shadcn Popover", async ({ pag
 
 test("Base UI: the picker works inside its Popover, with its Input as the search field", async ({ page }) => {
   await page.goto("/#components");
-  const trigger = page.getByTestId("base-ui-trigger");
+  const trigger = page.locator("[data-example=base-ui]").getByRole("button");
   await trigger.click();
   const popup = page.locator("[data-side] [iconpick-root]");
   await expect(icons(page, popup).first()).toBeVisible();
@@ -93,7 +93,7 @@ test("Base UI: the picker works inside its Popover, with its Input as the search
 
 test("UI SDK: picking an icon closes its popover", async ({ page }) => {
   await page.goto("/#components");
-  const trigger = page.getByTestId("ui-sdk-trigger");
+  const trigger = page.locator("[data-example=web-components]").getByRole("button");
   await trigger.click();
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
   const content = page.locator("ui-popover-content [iconpick-root]");
@@ -106,7 +106,7 @@ test("UI SDK: picking an icon closes its popover", async ({ page }) => {
 
 test("custom components: ⌘K opens the tiles as a command palette, and taller tiles are measured", async ({ page }) => {
   await page.goto("/#components");
-  await expect(page.getByTestId("command-trigger")).toBeVisible();
+  await expect(page.locator("[data-example=icon-command]").getByRole("button")).toBeVisible();
   await page.keyboard.press("ControlOrMeta+k");
   const palette = page.locator("[data-slot=dialog-content] [iconpick-root]");
   await expect(icons(page, palette).first()).toBeVisible();
@@ -118,5 +118,5 @@ test("custom components: ⌘K opens the tiles as a command palette, and taller t
   await page.keyboard.type("rocket");
   await page.keyboard.press("Enter");
   await expect(palette).toHaveCount(0);
-  await expect(page.getByTestId("command-trigger")).toContainText("rocket");
+  await expect(page.locator("[data-example=icon-command]").getByRole("button")).toContainText("rocket");
 });

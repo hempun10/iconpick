@@ -25,6 +25,7 @@ import {
   searchIcons,
 } from "./data";
 import { type Layout, layoutIcons, moveActive } from "./layout";
+import { messages } from "./messages";
 import { mergeProps, type RenderProp, renderElement } from "./render";
 
 export {
@@ -247,8 +248,8 @@ function Search({ render, ...props }: IconPickerSearchProps) {
   const { id, search, setSearch, layout, active } = usePicker();
   const internal = {
     type: "search",
-    placeholder: "Search…",
-    "aria-label": "Search icons",
+    placeholder: messages.searchPlaceholder,
+    "aria-label": messages.searchLabel,
     autoComplete: "off",
     spellCheck: false,
     "iconpick-search": "",
@@ -461,7 +462,7 @@ function List({ components, render, ...props }: IconPickerListProps) {
   const internal = {
     id: `${id}list`,
     role: "grid",
-    "aria-label": "Icons",
+    "aria-label": messages.listLabel,
     "aria-colcount": columns,
     "iconpick-list": "",
     style: {

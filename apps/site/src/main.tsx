@@ -8,16 +8,16 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { IconPicker, IconPickerContent, IconPickerFooter, IconPickerSearch } from "../registry/icon-picker";
-import {
-  BaseUIExample,
-  baseUICode,
-  ComponentsExample,
-  componentsCode,
-  ShadcnExample,
-  shadcnCode,
-  UISDKExample,
-  uiSdkCode,
-} from "./examples";
+import { BaseUIIconPicker } from "./examples/base-ui-icon-picker";
+import baseUICode from "./examples/base-ui-icon-picker.tsx?raw";
+import { IconCommand } from "./examples/icon-command";
+import iconCommandCode from "./examples/icon-command.tsx?raw";
+import iconGridCode from "./examples/icon-grid.tsx?raw";
+import { IconPickerPopover } from "./examples/icon-picker-popover";
+import iconPickerPopoverCode from "./examples/icon-picker-popover.tsx?raw";
+import { WebComponentsIconPicker } from "./examples/web-components-icon-picker";
+import webComponentsCode from "./examples/web-components-icon-picker.tsx?raw";
+import { messages } from "./messages";
 import "./styles.css";
 import { TableOfContents } from "./toc";
 import { A, C, Example, H2, H3, Logo, P, Table } from "./ui";
@@ -32,7 +32,7 @@ const SETS = [
   { value: "heroicons", label: "Heroicons" },
   { value: "ri", label: "Remix Icon" },
   { value: "solar", label: "Solar" },
-  { value: "all", label: "Every set" },
+  { value: "all", label: messages.everySet },
 ];
 
 const REGISTRY = `${location.origin}/r/icon-picker.json`;
@@ -52,9 +52,9 @@ const AGENT_PROMPT = `Set up iconpick, a headless icon picker for React, in this
 Docs: ${location.origin}`;
 
 function sourceOf(prefix: string) {
-  if (prefix === "all") return "Searching names across every Iconify set.";
-  if (localSets[prefix]) return `Bundled from @iconify-json/${prefix}, installed in this project.`;
-  return "Not installed here, so it loads from jsDelivr.";
+  if (prefix === "all") return messages.sourceEverySet;
+  if (localSets[prefix]) return messages.sourceBundled(prefix);
+  return messages.sourceCdn;
 }
 
 /* The demo: the shadcn/ui registry component and a shadcn Select */
@@ -66,7 +66,7 @@ function Demo() {
   return (
     <div className="flex flex-col items-center gap-3 rounded-xl border bg-[radial-gradient(var(--color-border)_1px,transparent_1px)] bg-size-[16px_16px] px-4 py-10">
       <Select items={SETS} value={prefix} onValueChange={(value) => value && setPrefix(value)}>
-        <SelectTrigger aria-label="Icon set" className="w-[320px] max-w-full bg-background">
+        <SelectTrigger aria-label={messages.iconSet} className="w-[320px] max-w-full bg-background">
           <SelectValue />
         </SelectTrigger>
         <SelectContent alignItemWithTrigger={false}>
@@ -84,7 +84,7 @@ function Demo() {
         onIconSelect={setPicked}
         className="h-[368px] w-[320px] max-w-full rounded-xl border shadow-md"
       >
-        <IconPickerSearch placeholder={prefix === "all" ? "Search every set, like rocket" : "Search icons…"} />
+        <IconPickerSearch placeholder={prefix === "all" ? messages.searchEverySet : messages.searchIcons} />
         <IconPickerContent />
         <IconPickerFooter />
       </IconPicker>
@@ -105,7 +105,7 @@ function Demo() {
               className="bg-background"
               onClick={() => navigator.clipboard.writeText(toSvg(picked, 24))}
             >
-              Copy SVG
+              {messages.copySvg}
             </Button>
           </>
         ) : (
@@ -274,26 +274,28 @@ iconpick.rspack();  // Rspack`}
         </P>
         <H3>Base UI</H3>
         <P>A Base UI Popover holds the picker, and its Input becomes the search field.</P>
-        <Example>
-          <BaseUIExample />
+        <Example data-example="base-ui">
+          <BaseUIIconPicker />
         </Example>
-        <CodeBlock title="components/icon-picker-popover.tsx" code={baseUICode} />
+        <CodeBlock title="components/base-ui-icon-picker.tsx" code={baseUICode} />
         <H3>Web components</H3>
         <P>A UI SDK popover and input. The render function wraps the input the picker controls.</P>
-        <Example>
-          <UISDKExample />
+        <Example data-example="web-components" data-ui-sdk="">
+          <WebComponentsIconPicker />
         </Example>
-        <CodeBlock title="components/icon-picker-popover.tsx" code={uiSdkCode} />
+        <CodeBlock title="components/web-components-icon-picker.tsx" code={webComponentsCode} />
+        <P>Both popovers draw the list with the same few parts:</P>
+        <CodeBlock title="components/icon-grid.tsx" code={iconGridCode} />
         <H3>Icons and headers</H3>
         <P>
           Swap how the list draws icons and category headers with <C>components</C>. Sizes are measured from your
           styles, so taller tiles work too. Here they make a command palette: press <C>⌘K</C> or <C>Ctrl K</C> anywhere
           on the page.
         </P>
-        <Example>
-          <ComponentsExample />
+        <Example data-example="icon-command">
+          <IconCommand />
         </Example>
-        <CodeBlock title="components/icon-tiles.tsx" code={componentsCode} />
+        <CodeBlock title="components/icon-command.tsx" code={iconCommandCode} />
 
         <H2>shadcn/ui</H2>
         <P>
@@ -301,10 +303,10 @@ iconpick.rspack();  // Rspack`}
           with the shadcn CLI, then compose it with Popover or Dialog.
         </P>
         <CommandBlock npm={`npx shadcn@latest add ${REGISTRY}`} />
-        <Example>
-          <ShadcnExample />
+        <Example data-example="shadcn">
+          <IconPickerPopover />
         </Example>
-        <CodeBlock title="components/icon-picker-popover.tsx" code={shadcnCode} />
+        <CodeBlock title="components/icon-picker-popover.tsx" code={iconPickerPopoverCode} />
 
         <H2>Styling</H2>
         <P>

@@ -3,6 +3,7 @@
   "compilerOptions": {
     "types": ["node", "vite/client"],
     "paths": {
+      "@/components/ui/icon-picker": ["./registry/icon-picker.tsx"],
       "@/*": ["./src/*"]
     }
   },

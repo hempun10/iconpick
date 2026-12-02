@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import type { ComponentProps, HTMLAttributes, ReactNode } from "react";
 
 declare module "react" {
   namespace JSX {
@@ -116,9 +116,12 @@ export function Table({ head, rows }: { head?: string[]; rows: string[][] }) {
 }
 
 /** A live example, centred on a quiet stage. */
-export function Example({ children }: { children: ReactNode }) {
+export function Example({ children, ...props }: ComponentProps<"div">) {
   return (
-    <div className="mt-5 flex min-h-[220px] items-center justify-center rounded-xl border border-border bg-[radial-gradient(var(--color-border)_1px,transparent_1px)] bg-size-[16px_16px] px-4 py-10">
+    <div
+      {...props}
+      className="mt-5 flex min-h-[220px] items-center justify-center rounded-xl border border-border bg-[radial-gradient(var(--color-border)_1px,transparent_1px)] bg-size-[16px_16px] px-4 py-10"
+    >
       {children}
     </div>
   );

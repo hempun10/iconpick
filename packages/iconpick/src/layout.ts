@@ -1,4 +1,5 @@
 import type { Icon } from "./data";
+import { messages } from "./messages";
 
 export type LayoutRow = { type: "header"; category: string } | { type: "icons"; icons: Icon[]; start: number };
 
@@ -15,15 +16,15 @@ export function layoutIcons(icons: Icon[], columns: number, grouped: boolean): L
   const withHeaders = grouped && icons.some((icon) => icon.category);
   const groups = new Map<string, Icon[]>();
   for (const icon of icons) {
-    const key = withHeaders ? (icon.category ?? "Other") : "";
+    const key = withHeaders ? (icon.category ?? messages.otherCategory) : "";
     const group = groups.get(key);
     if (group) group.push(icon);
     else groups.set(key, [icon]);
   }
-  const other = groups.get("Other");
+  const other = groups.get(messages.otherCategory);
   if (withHeaders && other) {
-    groups.delete("Other");
-    groups.set("Other", other);
+    groups.delete(messages.otherCategory);
+    groups.set(messages.otherCategory, other);
   }
 
   const layout: Layout = { icons: [], rows: [], rowOf: [] };

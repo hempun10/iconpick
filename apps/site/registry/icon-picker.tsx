@@ -12,6 +12,13 @@ import type * as React from "react";
 
 import { cn } from "@/lib/utils";
 
+// The component's own strings, gathered here so they're easy to translate.
+const messages = {
+  empty: "No icons found.",
+  idle: "Type to search icons.",
+  noActiveIcon: "Select an icon…",
+};
+
 function IconPicker({ className, ...props }: React.ComponentProps<typeof IconPickerPrimitive.Root>) {
   return (
     <IconPickerPrimitive.Root
@@ -89,7 +96,7 @@ function IconPickerContent({ className, ...props }: React.ComponentProps<typeof 
         className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground"
         data-slot="icon-picker-empty"
       >
-        {({ search }) => (search ? "No icons found." : "Type to search icons.")}
+        {({ search }) => (search ? messages.empty : messages.idle)}
       </IconPickerPrimitive.Empty>
       <IconPickerPrimitive.List
         className="select-none pb-1"
@@ -117,7 +124,9 @@ function IconPickerFooter({ className, ...props }: React.ComponentProps<"div">) 
               <span className="text-secondary-foreground truncate text-xs">{icon.name}</span>
             </>
           ) : (
-            <span className="text-muted-foreground ml-1.5 flex h-7 items-center truncate text-xs">Select an icon…</span>
+            <span className="text-muted-foreground ml-1.5 flex h-7 items-center truncate text-xs">
+              {messages.noActiveIcon}
+            </span>
           )
         }
       </IconPickerPrimitive.ActiveIcon>
