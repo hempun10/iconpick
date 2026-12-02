@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "picto",
+  "homepage": "http://localhost:3002",
+  "items": [
+    {
+      "name": "icon-picker",
+      "type": "registry:ui",
+      "title": "Icon Picker",
+      "description": "An icon picker for any Iconify set, built on picto and styled with your shadcn/ui theme.",
+      "dependencies": ["picto", "lucide-react"],
+      "files": [
+        {
+          "path": "registry/icon-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

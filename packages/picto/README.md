@@ -1,0 +1,71 @@
+# picto
+
+A headless, composable icon picker for React. Lucide, Tabler, Material and every other [Iconify](https://icon-sets.iconify.design) set.
+
+- **Any icon set**: set `prefix` to one of 290 sets, or leave it out to search all of them.
+- **Local first**: with the bundler plugin, sets installed in your project are bundled; the rest load from a CDN.
+- **Unstyled and composable**: style each part with Tailwind, CSS or `[picto-*]` attributes, and swap in your own components with `render` (like Base UI) or `components`.
+- **Fast**: virtualized, with search in the browser.
+- **Accessible**: keyboard navigation, labelled icons, `aria-activedescendant` from the search field.
+
+## Install
+
+```bash
+pnpm add picto
+```
+
+## Usage
+
+```tsx
+import { IconPicker } from "picto";
+
+export function MyIconPicker() {
+  return (
+    <IconPicker.Root prefix="lucide" onIconSelect={(icon) => console.log(icon.id)} className="flex h-96 flex-col">
+      <IconPicker.Search />
+      <IconPicker.Viewport>
+        <IconPicker.Loading>Loading…</IconPicker.Loading>
+        <IconPicker.Empty>No icons found.</IconPicker.Empty>
+        <IconPicker.List />
+      </IconPicker.Viewport>
+    </IconPicker.Root>
+  );
+}
+```
+
+## Use the icon sets you have installed
+
+```ts
+// vite.config.ts
+import picto from "picto/plugin";
+
+export default defineConfig({ plugins: [picto.vite()] });
+```
+
+For each set the picker looks for `@iconify-json/<set>`, then `@iconify/json`, and falls back to jsDelivr.
+Also available: `picto.webpack()` (Next.js), `picto.rollup()`, `picto.esbuild()`, `picto.rspack()`.
+
+## Bring your own components
+
+```tsx
+import { Input } from "@base-ui/react/input";
+
+<IconPicker.Search render={<Input />} />
+<IconPicker.Search render={(props) => <MyInput {...props} />} />
+<IconPicker.List components={{ Icon: MyIcon, Row: MyRow, CategoryHeader: MyHeader }} />
+```
+
+## API
+
+| Export                                                                             | What it is                                                                                  |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `IconPicker.Root`                                                                  | `prefix`, `onIconSelect`, `columns`, `sticky`, `resolveIcons`, `cdnUrl`, `apiUrl`, `render` |
+| `IconPicker.Search`, `Viewport`, `List`, `Loading`, `Error`, `Empty`, `ActiveIcon` | The parts                                                                                   |
+| `useActiveIcon()`                                                                  | The hovered or keyboard-chosen icon                                                         |
+| `IconSvg`, `toSvg()`                                                               | Draw an icon, or get it as an SVG string                                                    |
+| `defaultIconResolver`, `createIconCache()`                                         | Loading and caching icon sets                                                               |
+| `searchIcons`, `searchAllIcons`, `mergeProps`                                      | Lower-level helpers                                                                         |
+
+Styling hooks: `[picto-root]` (`data-focused`), `[picto-search]`, `[picto-viewport]`, `[picto-list]`, `[picto-row]`, `[picto-icon]` (`data-active`), `[picto-category-header]`, `[picto-loading]`, `[picto-empty]`, `[picto-error]`, and the CSS variables `--picto-viewport-width`, `--picto-viewport-height`, `--picto-row-height`, `--picto-category-header-height`, `--picto-list-columns`.
+
+Icons are provided by Iconify and each set's authors, under their own licenses.
