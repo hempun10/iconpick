@@ -25,7 +25,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - uses: changesets/action@v1
         with:
-          version: pnpm changeset version && pnpm format # Changesets 3 runs `pnpm exec @biomejs/biome`, which pnpm cannot find
+          version: pnpm run version # formats with Biome itself: Changesets 3 runs `pnpm exec @biomejs/biome`, which pnpm cannot find
           publish: pnpm release
           title: Version packages
           commit: Version packages

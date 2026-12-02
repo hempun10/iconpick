@@ -12,6 +12,7 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "changeset": "changeset",
+    "version": "changeset version && biome check --write .",
     "release": "turbo build --filter=iconpick && changeset publish"
   },
   "devDependencies": {
