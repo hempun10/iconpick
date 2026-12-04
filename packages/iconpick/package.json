@@ -1,6 +1,6 @@
 {
   "name": "iconpick",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A headless, composable icon picker for React. Lucide, Tabler, Material and every other Iconify set.",
   "keywords": [
     "react",
