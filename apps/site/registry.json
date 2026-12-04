@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "iconpick",
-  "homepage": "http://localhost:3002",
+  "homepage": "https://iconpick.hearloop.app",
   "items": [
     {
       "name": "icon-picker",
