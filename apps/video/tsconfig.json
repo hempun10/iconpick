@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "paths": {
+      "@/components/ui/icon-picker": ["../site/registry/icon-picker.tsx"],
+      "@/*": ["../site/src/*"]
+    }
+  },
+  "include": ["src", "*.config.ts"]
+}
