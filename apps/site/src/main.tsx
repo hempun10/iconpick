@@ -1,10 +1,11 @@
 import { type Icon, IconSvg, toSvg } from "iconpick";
 import { localSets } from "iconpick/local";
+import { version } from "iconpick/package.json";
 import { MotionConfig } from "motion/react";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { CodeBlock, CommandBlock } from "@/components/code-block";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { IconPicker, IconPickerContent, IconPickerFooter, IconPickerSearch } from "../registry/icon-picker";
@@ -20,7 +21,7 @@ import webComponentsCode from "./examples/web-components-icon-picker.tsx?raw";
 import { messages } from "./messages";
 import "./styles.css";
 import { TableOfContents } from "./toc";
-import { A, C, Example, H2, H3, Logo, P, Table } from "./ui";
+import { A, C, Example, GitHubIcon, H2, H3, Logo, P, Table } from "./ui";
 
 // Any prefix from https://icon-sets.iconify.design works.
 const SETS = [
@@ -34,6 +35,8 @@ const SETS = [
   { value: "solar", label: "Solar" },
   { value: "all", label: messages.everySet },
 ];
+
+const REPO = "https://github.com/hempun10/iconpick";
 
 const REGISTRY = `${location.origin}/r/icon-picker.json`;
 
@@ -149,9 +152,23 @@ function App() {
           <div className="flex items-center gap-2">
             <Logo className="size-5" />
             <span className="font-semibold tracking-[-0.01em]">Iconpick</span>
-            <span className="rounded-full bg-muted px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
-              v0.0.0
-            </span>
+            <a
+              href={`${REPO}/blob/main/packages/iconpick/CHANGELOG.md`}
+              className="rounded-full bg-muted px-2 py-0.5 font-mono text-[11px] text-muted-foreground transition-colors hover:text-foreground"
+            >
+              v{version}
+            </a>
+            <a
+              href={REPO}
+              aria-label="GitHub repository"
+              className={buttonVariants({
+                variant: "ghost",
+                size: "icon-sm",
+                className: "ml-auto text-muted-foreground",
+              })}
+            >
+              <GitHubIcon className="size-4" />
+            </a>
           </div>
           <p className="mt-3 text-foreground/75">
             An unstyled, composable icon picker for React. Lucide and every other Iconify set, searchable and keyboard

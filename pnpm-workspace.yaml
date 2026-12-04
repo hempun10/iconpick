@@ -1,3 +1,7 @@
 packages:
   - packages/*
   - apps/*
+
+# workerd (from cf) only matters for `cf dev`; the docs deploy uploads static files.
+allowBuilds:
+  workerd: false
