@@ -31,3 +31,14 @@ jobs:
           commit: Version packages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # changesets/action v1 doesn't read Changesets 3's publish output, so it never tags or creates releases.
+      # Once the step above succeeds, a version on main without a release has been published: release it.
+      - name: Tag and release the published version
+        run: |
+          version=$(node -p "require('./packages/iconpick/package.json').version")
+          tag="iconpick@$version"
+          if gh release view "$tag" > /dev/null 2>&1; then exit 0; fi
+          awk -v heading="## $version" '$0 == heading { found = 1; next } /^## / { found = 0 } found' packages/iconpick/CHANGELOG.md > notes.md
+          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
