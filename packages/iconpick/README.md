@@ -2,6 +2,15 @@
 
 A headless, composable icon picker for React. Lucide, Tabler, Material and every other [Iconify](https://icon-sets.iconify.design) set.
 
+<a href="https://iconpick.hearloop.app">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hempun10/iconpick/main/.github/assets/demo-dark.png" />
+    <img alt="iconpick: a searchable grid of Lucide icons, with the highlighted icon's name in the footer" src="https://raw.githubusercontent.com/hempun10/iconpick/main/.github/assets/demo-light.png" width="640" />
+  </picture>
+</a>
+
+[Docs and live demo](https://iconpick.hearloop.app)
+
 - **Any icon set**: set `prefix` to one of 290 sets, or leave it out to search all of them.
 - **Local first**: with the bundler plugin, sets installed in your project are bundled; the rest load from a CDN.
 - **Unstyled and composable**: style each part with Tailwind, CSS or `[iconpick-*]` attributes, and swap in your own components with `render` (like Base UI) or `components`.

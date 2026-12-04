@@ -2,6 +2,15 @@
 
 A headless, composable icon picker for React. See [packages/iconpick](packages/iconpick/README.md).
 
+<a href="https://iconpick.hearloop.app">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hempun10/iconpick/main/.github/assets/demo-dark.png" />
+    <img alt="iconpick: a searchable grid of Lucide icons, with the highlighted icon's name in the footer" src="https://raw.githubusercontent.com/hempun10/iconpick/main/.github/assets/demo-light.png" width="640" />
+  </picture>
+</a>
+
+[Docs and live demo](https://iconpick.hearloop.app)
+
 | Path                | What                                                              |
 | ------------------- | ----------------------------------------------------------------- |
 | `packages/iconpick` | The library (tsdown, Vitest)                                      |
