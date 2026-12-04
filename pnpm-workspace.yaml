@@ -5,3 +5,5 @@ packages:
 # workerd (from cf) only matters for `cf dev`; the docs deploy uploads static files.
 allowBuilds:
   workerd: false
+  # esbuild's install script only re-checks its binary, which comes from its platform package anyway.
+  esbuild: false
