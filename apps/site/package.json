@@ -7,7 +7,8 @@
     "build": "shadcn build registry.json -o public/r && vite build",
     "preview": "vite preview",
     "typecheck": "tsc",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "deploy": "pnpm build && cf deploy dist"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -15,8 +16,8 @@
     "@fontsource-variable/geist-mono": "^5.3.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
-    "motion": "^14.14.0",
     "iconpick": "workspace:*",
+    "motion": "^14.14.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "shiki": "^4.6.0",
@@ -30,6 +31,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "cf": "1.0.0-rc.7",
     "lucide-react": "^1.85.0",
     "lucide-static": "^1.85.0",
     "shadcn": "^4.23.1",
